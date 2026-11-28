@@ -559,6 +559,14 @@ html.still .u-price .save::after{display:none}
 .i-merch .s-pr .now{color:#fff;font-size:var(--t-display)}
 .i-merch .s-pr .save{background:#000;color:#fff;font-size:var(--t-lead);margin-top:.5em}
 .i-merch .i-scan{color:#000;font-size:var(--t-caption)}
+/* Register 2, round 4 (Desk t11343, 'too spaced out'): name, price and QR now sit together as one block, centred beside the photo,
+   instead of the price row being pinned to the bottom with a gap under the name. */
+.i-merch .i-mside{justify-content:center;gap:1.1em;padding:.2em .6em .2em 0}
+.i-merch .i-mname{margin-top:0}
+.i-merch .s-buy{margin-top:0;justify-content:flex-start;gap:2.4em}
+.i-merch .i-qrbox .s-qr{width:9.2em;height:9.2em}
+.i-merch .eyebrow{padding:.6em 1.1em .35em}
+.i-mstage{padding:0 1.1em 1em;gap:1.2em}
 .i-mempty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:1em;font-family:var(--font-display);
   font-weight:800;font-size:var(--t-lead);line-height:1.2;color:var(--text-strong)}
 @media (prefers-reduced-motion: reduce){
