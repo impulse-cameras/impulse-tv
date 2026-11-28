@@ -519,7 +519,8 @@ html.still .u-price .save::after{display:none}
   align-items:center;justify-content:space-between;gap:2em}
 .s-how{font-size:var(--t-body);color:var(--text);line-height:1.3;max-width:34em}
 .s-how b{color:var(--text-strong)}
-.s-how.i-foot{font-size:var(--t-caption);max-width:none;color:var(--text-quiet);line-height:1.35}
+.s-how.i-foot{font-family:var(--font-display);font-size:var(--t-lead);font-weight:700;max-width:none;color:var(--text-strong);line-height:1.3}
+.s-how.i-foot:empty{display:none}
 .s-pos{font-family:var(--font-display);font-size:var(--t-body);font-weight:700;color:var(--text-strong);white-space:nowrap}
 .s-pos small{font-family:var(--font-body);font-weight:600;color:var(--text-quiet);font-size:var(--t-caption);margin-left:.6em}
 #sale.is-empty .s-chips,#sale.is-empty .s-stage,#sale.is-empty .s-foot,#sale.is-empty .s-count{display:none}
@@ -533,11 +534,16 @@ html.still .u-price .save::after{display:none}
 .i-mstage{flex:1;min-height:0;display:flex;flex-direction:row;gap:1.2em;padding:0 1em 1em;transition:opacity .4s ease}
 .i-mstage.out{opacity:0}
 .i-merch .s-ph{height:auto;flex:1.3 1 0;min-width:0;min-height:9em}
-.i-mside{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:.8em}
-.i-mname{font-size:var(--t-lead);font-weight:600;line-height:1.22;color:var(--text-strong);display:-webkit-box;
-  -webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.i-merch .s-buy{padding:0}
-.i-merch .s-qr{width:9.6em;height:9.6em}
+.i-mside{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:.8em;padding:.4em .4em .2em 0}
+.i-mname{font-family:var(--font-display);font-size:var(--t-title);font-weight:800;line-height:1.12;color:var(--text-strong);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.i-merch .s-buy{padding:0;border-top:2px solid var(--line-quiet);padding-top:.9em;align-items:flex-end}
+.i-merch .s-pr .now{font-size:var(--t-display);line-height:1}
+.i-merch .s-pr .was{font-size:var(--t-lead)}
+.i-merch .s-pr .save{font-size:var(--t-lead);margin-top:.4em}
+.i-qrbox{flex:none;display:flex;flex-direction:column;align-items:center;gap:.45em}
+.i-qrbox .s-qr{width:10.4em;height:10.4em}
+.i-scan{font-family:var(--font-display);font-size:var(--t-caption);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
 .i-mempty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:1em;font-family:var(--font-display);
   font-weight:800;font-size:var(--t-lead);line-height:1.2;color:var(--text-strong)}
 @media (prefers-reduced-motion: reduce){
@@ -703,7 +709,7 @@ html.still .u-price .save::after{display:none}
           <div class="i-mname" id="iMName"></div>
           <div class="s-buy">
             <div class="s-pr"><div class="was" id="iMWas"></div><div class="now" id="iMNow"></div><div class="save" id="iMSave"></div></div>
-            <div class="s-qr qr-tile halo" id="iMQr"></div>
+            <div class="i-qrbox"><div class="s-qr qr-tile halo" id="iMQr"></div><div class="i-scan">Scan to see it online</div></div>
           </div>
         </div>
       </div>
@@ -1550,7 +1556,7 @@ function bfFit(el, maxEm, minEm){
 }
 function bfRefit(){
   var ns = document.querySelectorAll('#sale .s-pr .now, #instore .s-pr .now');
-  for (var i = 0; i < ns.length; i++) bfFit(ns[i], 2, 1.1);
+  for (var i = 0; i < ns.length; i++) bfFit(ns[i], ns[i].id === 'iMNow' ? 3.4 : 2, ns[i].id === 'iMNow' ? 1.4 : 1.1);
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(bfRefit);
 
@@ -1702,7 +1708,7 @@ function bfMerchDraw(first){
   bfText(bfEl('iMName'), it.title);
   bfPrice(it, bfEl('iMWas'), bfEl('iMNow'), bfEl('iMSave'));
   bfQr(bfEl('iMQr'), typeof it.qr === 'string' ? it.qr : '');
-  bfFit(bfEl('iMNow'), 2, 1.1);
+  bfFit(bfEl('iMNow'), 3.4, 1.4);
 }
 function bfMerchStep(){
   if (bfMerch.length < 2) return;
