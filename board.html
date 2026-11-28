@@ -524,53 +524,24 @@ html.still .u-price .save::after{display:none}
 .s-pos small{font-family:var(--font-body);font-weight:600;color:var(--text-quiet);font-size:var(--t-caption);margin-left:.6em}
 #sale.is-empty .s-chips,#sale.is-empty .s-stage,#sale.is-empty .s-foot,#sale.is-empty .s-count{display:none}
 
-/* Register 2: three panels. (a) in store only, (b) Impulse merch, (c) the hourly giveaway */
+/* Register 2: one panel, the Impulse merch (photo on the left, name, price and QR on the right). No giveaway (Desk t11343). */
 .i-grid{position:absolute;left:var(--sx);right:var(--sx);top:9.8em;bottom:10.6em;z-index:4;display:flex;gap:var(--gap)}
 .i-card{min-width:0;min-height:0;display:flex;flex-direction:column;gap:.55em;background:var(--surface-raised);
   border:1px solid var(--line-quiet);border-radius:var(--radius-card);padding:.9em 1em}
-.i-only{flex:0 0 21em}
-.i-merch{flex:0 0 21.6em;padding:0;gap:0;overflow:hidden}
+.i-merch{flex:1 1 0;padding:0;gap:0;overflow:hidden}
 .i-merch .eyebrow{padding:.9em 1em .55em}
-.i-give{flex:1 1 0;border:2px solid var(--accent)}
-.i-h{font-family:var(--font-display);font-size:var(--t-heading);font-weight:800;line-height:1.12;color:var(--text-strong)}
-.i-rules{list-style:none;padding:0;display:flex;flex-direction:column;gap:.7em;margin-top:.3em}
-.i-rules li{position:relative;padding-left:1.3em;font-size:var(--t-lead);line-height:1.2;color:var(--text-strong);font-weight:500}
-.i-rules li::before{content:'';position:absolute;left:0;top:.42em;width:.55em;height:.55em;border-radius:50%;background:var(--accent)}
-.i-only.over .i-rules,.i-only.over .i-fine{display:none}
-.i-fine{font-size:var(--t-caption);color:var(--text-quiet);line-height:1.35}
-.i-shelf{margin-top:auto;display:flex;align-items:center;gap:.7em;padding-top:.7em;border-top:1px solid var(--line-quiet);
-  font-size:var(--t-body);line-height:1.2;color:var(--text)}
-.i-shelf .num{font-family:var(--font-display);font-size:var(--t-heading);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.i-shelf.off{display:none}
-.i-mstage{flex:1;min-height:0;display:flex;flex-direction:column;transition:opacity .4s ease}
+.i-mstage{flex:1;min-height:0;display:flex;flex-direction:row;gap:1.2em;padding:0 1em 1em;transition:opacity .4s ease}
 .i-mstage.out{opacity:0}
-.i-merch .s-ph{height:auto;flex:1 1 0;min-height:9em}
-.i-mname{padding:.6em 1em .1em;font-size:var(--t-body);font-weight:600;line-height:1.22;color:var(--text-strong);display:-webkit-box;
-  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.i-merch .s-buy{padding:.2em 1em 1em}
-.i-merch .s-qr{width:8.2em;height:8.2em}
+.i-merch .s-ph{height:auto;flex:1.3 1 0;min-width:0;min-height:9em}
+.i-mside{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:.8em}
+.i-mname{font-size:var(--t-lead);font-weight:600;line-height:1.22;color:var(--text-strong);display:-webkit-box;
+  -webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.i-merch .s-buy{padding:0}
+.i-merch .s-qr{width:9.6em;height:9.6em}
 .i-mempty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:1em;font-family:var(--font-display);
   font-weight:800;font-size:var(--t-lead);line-height:1.2;color:var(--text-strong)}
-.i-ghead{font-family:var(--font-display);font-size:var(--t-title);font-weight:800;line-height:1.1;letter-spacing:-.015em;color:var(--text-strong)}
-.i-gprize{font-family:var(--font-display);font-size:var(--t-heading);font-weight:800;line-height:1.15;color:var(--accent);text-wrap:balance;min-height:2.3em}
-.i-gcd{display:flex;align-items:baseline;gap:.6em;margin-top:.1em;flex-wrap:wrap}
-.i-gcd .n{font-family:var(--font-display);font-size:5.4em;font-weight:800;line-height:1.05;color:var(--text-strong);
-  font-variant-numeric:tabular-nums}
-.i-gcd small{font-size:var(--t-body);color:var(--text-quiet);font-weight:600}
-.i-gbar{height:.8em;background:var(--surface);border:1px solid var(--line-quiet);border-radius:var(--radius-pill);overflow:hidden}
-.i-gbar .fill{height:100%;width:0;background:var(--accent);border-radius:var(--radius-pill);transition:width 1s linear}
-.i-gnext{font-size:var(--t-body);color:var(--text);line-height:1.25}
-.i-gnext b{color:var(--text-strong)}
-.i-strip{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5em}
-.i-pill{flex:0 0 calc((100% - 4 * .5em) / 5);min-width:0;height:2.6em;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);
-  border:2px solid var(--line-quiet);font-family:var(--font-display);font-weight:700;font-size:var(--t-caption);color:var(--text-quiet);
-  font-variant-numeric:tabular-nums;white-space:nowrap}
-.i-pill.done{background:var(--surface);color:var(--text-quiet);border-color:var(--line-quiet)}
-.i-pill.done::after{content:'\2713';margin-left:.3em;color:var(--accent)}
-.i-pill.live{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.i-pill.next{border-color:var(--accent);color:var(--text-strong)}
 @media (prefers-reduced-motion: reduce){
-  .s-stage,.s-chips .rail,.s-chip,.i-mstage,.i-gbar .fill{transition:none}
+  .s-stage,.s-chips .rail,.s-chip,.i-mstage{transition:none}
 }
 
 /* Ember's Black Friday look (?mode=used&bf=1, Desk t11030). tv_bf_boards.js puts .bf on #used only inside the offer's dates; without it
@@ -724,41 +695,27 @@ html.still .u-price .save::after{display:none}
   <div class="s-title"><div class="eyebrow">Black Friday &middot; in store</div><div class="big">Only at the shop</div></div>
   <div class="s-count"><div class="n" id="iClock"></div><div class="t">store time</div></div>
   <div class="i-grid">
-    <div class="i-card i-only" id="iOnly">
-      <div class="eyebrow">In store only</div>
-      <div class="i-h" id="iOnlyH">Win it here, in person</div>
-      <ul class="i-rules" id="iRules"></ul>
-      <div class="i-fine" id="iFine"></div>
-      <div class="i-shelf off" id="iShelf"><span class="num" id="iShelfN"></span><span>sale items on our shelves right now</span></div>
-    </div>
     <div class="i-card i-merch">
       <div class="eyebrow" id="iMEye">Impulse merch</div>
       <div class="i-mstage" id="iMStage">
         <div class="s-ph"><img id="iMPh" alt=""><span class="s-shelf" id="iMShelf">In store now</span></div>
-        <div class="i-mname" id="iMName"></div>
-        <div class="s-buy">
-          <div class="s-pr"><div class="was" id="iMWas"></div><div class="now" id="iMNow"></div><div class="save" id="iMSave"></div></div>
-          <div class="s-qr qr-tile halo" id="iMQr"></div>
+        <div class="i-mside">
+          <div class="i-mname" id="iMName"></div>
+          <div class="s-buy">
+            <div class="s-pr"><div class="was" id="iMWas"></div><div class="now" id="iMNow"></div><div class="save" id="iMSave"></div></div>
+            <div class="s-qr qr-tile halo" id="iMQr"></div>
+          </div>
         </div>
       </div>
       <div class="i-mempty" id="iMEmpty" style="display:none">Impulse tees, hoodies and hats are at the counter</div>
-    </div>
-    <div class="i-card i-give">
-      <div class="eyebrow" id="iGEye">Hourly giveaway &middot; in store only</div>
-      <div class="i-ghead" id="iGHead"></div>
-      <div class="i-gprize" id="iGPrize"></div>
-      <div class="i-gcd" id="iGCdWrap"><span class="n" id="iGCd"></span><small id="iGCdCap"></small></div>
-      <div class="i-gbar" id="iGBar"><div class="fill" id="iGFill"></div></div>
-      <div class="i-gnext" id="iGNext"></div>
-      <div class="i-strip" id="iStrip"></div>
     </div>
   </div>
   <div class="s-foot"><div class="s-how i-foot" id="iFoot"></div></div>
 </section>
 <!-- ids and classes the script reads or writes (keep them): boot wifi milestone play whatnot used wall weekBox week odo goalTxt fill left toast
      uBfEye uBfBig uBfOffer uBfChip uBfHow; .u-bf-head .u-bf-offer (Ember's Black Friday look, ?mode=used&bf=1)
-     sale sCount sChips sRail sStage sCards sEmpty sPos instore iClock iOnly iOnlyH iRules iFine iShelf iShelfN iMEye iMStage iMPh iMShelf iMName iMWas iMNow
-     iMSave iMQr iMEmpty iGEye iGHead iGPrize iGCdWrap iGCd iGCdCap iGBar iGFill iGNext iStrip iFoot; .s-chip .on .s-card .s-ph .s-shelf .s-pr .s-qr
+     sale sCount sChips sRail sStage sCards sEmpty sPos instore iClock iMEye iMStage iMPh iMShelf iMName iMWas iMNow
+     iMSave iMQr iMEmpty iFoot; .s-chip .on .s-card .s-ph .s-shelf .s-pr .s-qr
      confetti bCount floats btEye btH btCopy btReset btChamp btArena spot spName spMeta spShot spCta spFr spPh wnMain wnPill wnPillTxt wnHead wnSub
      wnCount wnCd wnRot wnWin wnWinV wnVideo wnBadge wnBidTxt wnTick wnTickIn uStage uFr uPh uEmpty uCount uVendor uGrade uName uNow uWas uSave uQr
      uHandle grid tickin; .bt-e .lead .fr .m .n .v .sh .cell .meta .h .lk .fl -->
@@ -1552,9 +1509,8 @@ function renderC(){
      ?mode=sale&screen=1..4   Showroom 1-4: brand-by-brand rotation of on-sale items, per-item QR  (sale.json)
          &brands=Sony,Canon   brand order / subset (anything that matches nothing is ignored)
          &secs=10 &per=3      seconds per page, cards per page (tests; config.json sale.secs is the live knob)
-     ?mode=instore            Register 2: in-store only, Impulse merch, hourly giveaway progress  (bf2.json)
-         &now=2026-11-27T15:20:00-06:00   fake the clock to rehearse the giveaway states
-     both: &feed=./           read the feeds from this relative folder (tests) instead of the data branch
+     ?mode=instore            Register 2: in-store only, Impulse merch, shelf count  (bf2.json)
+          both: &feed=./           read the feeds from this relative folder (tests) instead of the data branch
      ?mode=used&bf=1          Ember: the used-gear board in its Black Friday look (used.json, the board's own feed). Inside the
                               offer's dates only (bf_used.json); &now=... fakes the clock here too. Without &bf=1 none of this runs.
 
@@ -1726,71 +1682,15 @@ if (MODE === 'sale'){
   setTimeout(function(){ if (!bfStarted) bfSaleEmpty(true); }, 15000);     /* nothing arrived: show the ask-us line, keep polling */
 }
 
-/* ---------- Register 2: in store only, Impulse merch, hourly giveaway ---------- */
-/* BF_GIVE_DEFAULT is tools/signage/bf_giveaways.json embedded at build time, so the giveaway panel works even if the
-   feed never loads; bf2.json (same file, carried by bf_sale_refresh.py) replaces it, which is how staff correct a prize
-   or a time without a rebuild. */
-var BF_GIVE_DEFAULT = {"event": "Black Friday giveaways", "tz": "America/Chicago", "dayLabel": "Friday, Nov 27, 9 AM to 7 PM", "fine": "In-store giveaways, Friday Nov 27, 9 AM to 7 PM. 1 free entry for walking in that hour, plus 1 entry per $5 spent. No purchase necessary. Must be present to win. Winner drawn at the end of each hour.", "rules": ["Walk in during the hour: 1 free entry", "Spend $5 in the hour: 1 more entry per $5", "No purchase necessary. Must be present to win."], "slots": [{"start": "2026-11-27T09:00:00-06:00", "draw": "2026-11-27T10:00:00-06:00", "label": "9 AM", "drawLabel": "10 AM", "prize": "Panasonic LUMIX DC-FZ80D"}, {"start": "2026-11-27T10:00:00-06:00", "draw": "2026-11-27T11:00:00-06:00", "label": "10 AM", "drawLabel": "11 AM", "prize": "Peak Design Capture clip"}, {"start": "2026-11-27T11:00:00-06:00", "draw": "2026-11-27T12:00:00-06:00", "label": "11 AM", "drawLabel": "12 PM", "prize": "Jupio Tri-Charge EN-EL15c"}, {"start": "2026-11-27T12:00:00-06:00", "draw": "2026-11-27T13:00:00-06:00", "label": "12 PM", "drawLabel": "1 PM", "prize": "Millennium Kodak Charmera"}, {"start": "2026-11-27T13:00:00-06:00", "draw": "2026-11-27T14:00:00-06:00", "label": "1 PM", "drawLabel": "2 PM", "prize": "PGYTECH MagGlow + stand"}, {"start": "2026-11-27T14:00:00-06:00", "draw": "2026-11-27T15:00:00-06:00", "label": "2 PM", "drawLabel": "3 PM", "prize": "Urth beige sling"}, {"start": "2026-11-27T15:00:00-06:00", "draw": "2026-11-27T16:00:00-06:00", "label": "3 PM", "drawLabel": "4 PM", "prize": "Nomatic McKinnon battery case"}, {"start": "2026-11-27T16:00:00-06:00", "draw": "2026-11-27T17:00:00-06:00", "label": "4 PM", "drawLabel": "5 PM", "prize": "Delkin Fat Gecko Dual Mount"}, {"start": "2026-11-27T17:00:00-06:00", "draw": "2026-11-27T18:00:00-06:00", "label": "5 PM", "drawLabel": "6 PM", "prize": "Polaroid Go Gen 2 Everything Box"}, {"start": "2026-11-27T18:00:00-06:00", "draw": "2026-11-27T19:00:00-06:00", "label": "6 PM", "drawLabel": "7 PM", "prize": "$100 Impulse gift card"}]};
-var bfGive = BF_GIVE_DEFAULT, bf2 = null, bfMerch = [], bfMi = 0, bfMTimer = null, bfStripKey = '';
-function bfRules(){
-  var ul = bfEl('iRules'); ul.innerHTML = '';
-  var fine = '';
-  (bfGive.rules || []).forEach(function(r){
-    if (/^no purchase/i.test(r)){ fine = r; return; }
-    var li = document.createElement('li'); li.textContent = r; ul.appendChild(li);
-  });
-  bfText(bfEl('iFine'), fine);
-  bfText(bfEl('iFoot'), bfGive.fine || '');
-}
+/* ---------- Register 2: in store only, Impulse merch, shelf count ---------- */
+/* No giveaway anywhere on this board (Travis, Desk t11343, 2026-11-28). The hourly giveaway code is still in tv_bf.js
+   (giveawayState) and bf_giveaways.json; this page just no longer reads either. */
+var bf2 = null, bfMerch = [], bfMi = 0, bfMTimer = null;
 function bfClock(){
   var d = new Date(bfNow()), s;
-  try { s = d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', timeZone: bfGive.tz || 'America/Chicago'}); }
+  try { s = d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago'}); }
   catch (e) { s = d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}); }
   bfText(bfEl('iClock'), s);
-}
-function bfGiveDraw(){
-  var st = BF.giveawayState(bfGive, bfNow());
-  var sl = st.slots, cur = sl[st.cur], nxt = sl[st.next];
-  var head = bfEl('iGHead'), prize = bfEl('iGPrize'), wrap = bfEl('iGCdWrap'), next = bfEl('iGNext');
-  var showCd = true, bar = 0;
-  if (st.phase === 'live'){
-    bfText(head, 'Drawing at ' + cur.drawLabel);
-    bfText(prize, cur.prize);
-    bfText(bfEl('iGCdCap'), 'until the draw');
-    bar = st.frac;
-  } else if (st.phase === 'before' || st.phase === 'between'){
-    bfText(head, (st.phase === 'before' ? 'Giveaways start at ' : 'Next hour opens at ') + (nxt ? nxt.label : ''));
-    bfText(prize, nxt ? 'Up first: ' + nxt.prize : '');
-    bfText(bfEl('iGCdCap'), 'until the hour opens');
-    showCd = st.msLeft < 12 * 3600 * 1000;                   /* a countdown from another day means nothing */
-  } else {
-    bfText(head, 'That’s a wrap');
-    bfText(prize, st.total ? 'All ' + st.total + ' prizes drawn. Thank you for celebrating with us!' : '');
-    showCd = false; bar = 1;
-  }
-  /* once every hour has been drawn the how-to-enter lines are history: say thank you instead of inviting more entries */
-  bfEl('iOnly').classList.toggle('over', st.phase === 'after');
-  bfText(bfEl('iOnlyH'), st.phase === 'after' ? 'Giveaways are done. Thank you!' : 'Win it here, in person');
-  wrap.style.display = showCd ? '' : 'none';
-  bfText(bfEl('iGCd'), BF.countdown(st.msLeft));
-  bfEl('iGFill').style.width = (bar * 100).toFixed(1) + '%';
-  next.textContent = '';
-  if (st.phase === 'live' && nxt){
-    next.appendChild(document.createTextNode('Next: '));
-    var b = document.createElement('b'); b.textContent = nxt.drawLabel + ' · ' + nxt.prize; next.appendChild(b);
-  } else if (st.phase === 'live') { next.textContent = 'That is the last draw of the day.'; }
-  else if (st.phase !== 'after' && bfGive.dayLabel) { next.textContent = bfGive.dayLabel + ' · in store only'; }
-  else { next.textContent = st.done + ' of ' + st.total + ' drawn'; }
-  /* the strip: one pill per hour, done / live / next. Rebuilt only when a state changes. */
-  var key = st.phase + ':' + sl.map(function(s){ return s.state; }).join('');
-  if (key !== bfStripKey){
-    bfStripKey = key;
-    var strip = bfEl('iStrip'); strip.innerHTML = '';
-    sl.forEach(function(s){
-      var p = document.createElement('span'); p.className = 'i-pill ' + (s.state === 'later' ? '' : s.state);
-      p.textContent = s.label; strip.appendChild(p);
-    });
-  }
 }
 function bfMerchDraw(first){
   var stage = bfEl('iMStage'), empty = bfEl('iMEmpty');
@@ -1813,27 +1713,19 @@ function bfMerchStep(){
 function gotBf2(doc){
   if (!doc) return;
   bf2 = doc;
-  if (doc.giveaways && doc.giveaways.slots && doc.giveaways.slots.length){
-    /* the feed's schedule wins; anything it leaves out (fine print, day label) comes from the embedded copy */
-    var g = {}, k;
-    for (k in BF_GIVE_DEFAULT) g[k] = BF_GIVE_DEFAULT[k];
-    for (k in doc.giveaways) g[k] = doc.giveaways[k];
-    bfGive = g; bfRules(); bfStripKey = '';
-  }
   var fresh = BF.feedFresh(doc, Date.now(), bfMaxAge());
   var keep = bfMerch[bfMi % (bfMerch.length || 1)];
   bfMerch = fresh && doc.merch && doc.merch.items ? doc.merch.items : [];
   bfMi = 0;
   for (var i = 0; keep && i < bfMerch.length; i++) if (bfMerch[i].id === keep.id) bfMi = i;
   var n = fresh && doc.shelf ? +doc.shelf.on_sale_in_store : 0;
-  bfEl('iShelf').classList.toggle('off', !(n > 0));
-  bfText(bfEl('iShelfN'), n > 0 ? fmt(n) : '');
+  bfText(bfEl('iFoot'), n > 0 ? fmt(n) + ' sale items on our shelves right now' : '');
   bfMerchDraw();
 }
 if (MODE === 'instore'){
   bfEl('boot').style.display = 'none';
-  bfRules(); bfClock(); bfGiveDraw(); bfMerchDraw();
-  setInterval(function(){ bfClock(); bfGiveDraw(); }, 1000);
+  bfClock(); bfMerchDraw();
+  setInterval(bfClock, 1000);
   bfMTimer = setInterval(bfMerchStep, 7000);
   bfGet('bf2.json', gotBf2);
   setInterval(function(){ bfGet('bf2.json', gotBf2); }, 300000);
