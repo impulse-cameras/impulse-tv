@@ -512,7 +512,9 @@ html.still .u-price .save::after{display:none}
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .s-pr .was:empty,.s-pr .save:empty{display:none}
 .s-qr{width:9em;height:9em;flex:none}
-.s-empty{position:absolute;left:var(--sx);right:var(--sx);top:12.6em;bottom:10.6em;z-index:4;display:flex;align-items:center;
+/* rem, not em: this box's own font-size is the 55px title size, so em offsets here were 2.6 times too big (the box sat low, off-centre and
+   over the Wi-Fi tile in the stale-feed fallback; found 2026-11-30 while testing Cyber Monday). rem is the root size, the same 21px the em offsets elsewhere use. */
+.s-empty{position:absolute;left:5.6rem;right:5.6rem;top:12.6rem;bottom:10.6rem;z-index:4;display:flex;align-items:center;
   justify-content:center;text-align:center;padding:2em;color:var(--text-strong);font-family:var(--font-display);font-weight:800;
   font-size:var(--t-title);line-height:1.2;text-wrap:balance;background:var(--surface-raised);border-radius:var(--radius-sheet)}
 .s-foot{position:absolute;left:calc(var(--sx) + 25em);right:var(--sx);bottom:var(--sy);height:6.6em;z-index:5;display:flex;
@@ -589,6 +591,38 @@ html.still .u-price .save::after{display:none}
 #used.bf .u-title{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:var(--ul,none)}
 #used.bf.tight .u-bf-offer{flex-direction:row;align-items:center;gap:.8em;margin-top:.3em}
 #used.bf.tight .u-bf-offer span{font-size:var(--t-caption);line-height:1.25}
+
+/* Showrooms 1-4, Cyber Monday look (Desk t11753, 2026-11-30). tv_bf_boards.js puts .cm on #sale only inside bf_cyber.json's dates; without
+   it everything below is hidden or unused and the board is the plain "Showroom picks" one (Black Friday's header is gone for good).
+   Same frame as before (logo top-left, count top-right, chip row, three cards, Wi-Fi tile and footer); what is new is the COLOUR BLOCK and
+   the header: a solid logo-teal banner that bleeds off the top and right edges, with the title on it in black (6.07:1) and the three
+   store offers as black plates (white and accent words on black, 11:1 and up), and the active chip turns white. Roles only
+   (brand, band, accent, text-strong); no new colour. Text and QRs stay inside the 6% safe frame; only the teal bleeds. */
+#sale .cm-band,#sale .cm-offers{display:none}
+/* the band reaches 1em past the top and right edges: the whole frame steps 2-3px every 5 minutes (anti burn-in, .shift), and a band that
+   stopped exactly at the edge would show a dark sliver on the steps that move it away */
+#sale.cm .cm-band{display:block;position:absolute;left:calc(var(--sx) + 16.9em);top:-1em;right:-1em;height:12.8em;background:var(--brand);
+  clip-path:polygon(2.2em 0,100% 0,100% 100%,0 100%);z-index:3}
+#sale.cm .s-title{left:calc(var(--sx) + 19.4em);height:4.1em;gap:.1em}
+#sale.cm .s-title .eyebrow{color:var(--band)}
+#sale.cm .s-title .big{color:var(--band);font-size:var(--t-title);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+#sale.cm .s-count .n{color:var(--band);font-size:var(--t-heading)}
+#sale.cm .s-count .t{color:var(--band)}
+#sale.cm .cm-offers{display:flex;position:absolute;left:calc(var(--sx) + 19.4em);right:var(--sx);top:calc(var(--sy) + 4.6em);
+  height:3.3em;gap:var(--gap);z-index:5}
+#sale.cm .cm-o{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;
+  background:var(--band);border-radius:var(--radius-card);padding:0 .8em;text-align:center}
+#sale.cm .cm-ol{font-family:var(--font-display);font-size:var(--t-caption);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);line-height:1.25}
+#sale.cm .cm-ow{font-size:var(--t-body);font-weight:700;color:var(--text-strong);line-height:1.2}
+#sale.cm .s-chips{top:12.3em;height:3em}
+#sale.cm .s-chip{height:2.7em}
+#sale.cm .s-chip.on{background:var(--text-strong);border-color:var(--text-strong);color:var(--band)}
+#sale.cm .s-chip.on small{color:var(--band)}
+#sale.cm .s-stage{top:15.8em}
+#sale.cm .s-empty{top:15.8rem}
+#sale.cm .s-ph{height:9.2em}
+#sale.cm .s-body{padding:.55em .9em .65em}
 
 </style>
 </head>
@@ -708,14 +742,17 @@ html.still .u-price .save::after{display:none}
   <div class="c-tick" data-clip-ok="a ticker crawl: every line scrolls across in full, then repeats"><div class="in" id="tickin"></div></div>
 </section>
 <!-- Black Friday 2026: Showroom 1-4 (?mode=sale&screen=1..4) and Register 2 (?mode=instore). Data: sale.json / bf2.json from
-     bf_sale_refresh.py; helpers in tv_bf.js, page code in tv_bf_boards.js. -->
+     bf_sale_refresh.py; helpers in tv_bf.js, page code in tv_bf_boards.js. The Showroom header says no event by default; its Cyber
+     Monday look (.cm on #sale: teal banner, offers panel) is switched on by tv_bf_boards.js inside bf_cyber.json's dates only. -->
 <section class="scene shift" id="sale">
   <div class="brand" role="img" aria-label="Impulse Cameras"></div>
-  <div class="s-title"><div class="eyebrow">Black Friday &middot; Showroom picks</div><div class="big">Deals on today</div></div>
+  <div class="cm-band" aria-hidden="true"></div>
+  <div class="s-title"><div class="eyebrow" id="sEye">Showroom picks</div><div class="big" id="sBig">Deals on today</div></div>
   <div class="s-count"><div class="n" id="sCount"></div><div class="t">deals on this screen</div></div>
+  <div class="cm-offers" id="cmOffers"></div>
   <div class="s-chips" id="sChips"><div class="rail" id="sRail"></div></div>
   <div class="s-stage" id="sStage"><div class="s-cards" id="sCards"></div></div>
-  <div class="s-empty" id="sEmpty" style="display:none">Ask any of us about today&rsquo;s Black Friday deals</div>
+  <div class="s-empty" id="sEmpty" style="display:none">Ask any of us about today&rsquo;s deals</div>
   <div class="s-foot"><div class="s-how"><b>Scan a code</b> with your phone camera to open that item on impulsecameras.com</div><div class="s-pos" id="sPos"></div></div>
 </section>
 
@@ -743,7 +780,7 @@ html.still .u-price .save::after{display:none}
 </section>
 <!-- ids and classes the script reads or writes (keep them): boot wifi milestone play whatnot used wall weekBox week odo goalTxt fill left toast
      uBfEye uBfBig uBfOffer uBfChip uBfHow; .u-bf-head .u-bf-offer (Ember's Black Friday look, ?mode=used&bf=1)
-     sale sCount sChips sRail sStage sCards sEmpty sPos instore iClock iMEye iMStage iMPh iMShelf iMName iMWas iMNow
+     sale sEye sBig cmOffers sCount sChips sRail sStage sCards sEmpty sPos instore iClock iMEye iMStage iMPh iMShelf iMName iMWas iMNow
      iMSave iMQr iMEmpty iFoot; .s-chip .on .s-card .s-ph .s-shelf .s-pr .s-qr
      confetti bCount floats btEye btH btCopy btReset btChamp btArena spot spName spMeta spShot spCta spFr spPh wnMain wnPill wnPillTxt wnHead wnSub
      wnCount wnCd wnRot wnWin wnWinV wnVideo wnBadge wnBidTxt wnTick wnTickIn uStage uFr uPh uEmpty uCount uVendor uGrade uName uNow uWas uSave uQr
@@ -1525,9 +1562,31 @@ function renderC(){
     return it.gear === 'Used';
   }
 
+  /* ---- Showroom 1-4's Cyber Monday look (?mode=sale); cfg = tools/signage/bf_cyber.json ---- */
+  /* The store offers the panel draws: at most three rows, each {lead, what} of non-empty text, in the file's order. A row
+     missing either half is dropped (never half an offer), so a typo in the JSON can only shorten the panel. */
+  function cyberOffers(cfg) {
+    var src = (cfg && cfg.offers) || [], out = [];
+    function trim(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+    for (var i = 0; i < src.length && out.length < 3; i++) {
+      var r = src[i] || {}, lead = trim(r.lead), what = trim(r.what);
+      if (lead && what) out.push({lead: lead, what: what});
+    }
+    return out;
+  }
+
+  /* The header the Showroom board shows right now: {on, eyebrow, big, empty}. Outside the dates (or with a bad file) it is the
+     plain board that names no event, so a screen left on this address after Cyber Monday never says a sale that is over. */
+  var PLAIN_LOOK = {on: false, eyebrow: 'Showroom picks', big: 'Deals on today', empty: 'Ask any of us about today\u2019s deals'};
+  function cyberLook(cfg, nowMs) {
+    if (!inWindow(cfg, nowMs) || !cfg.headline || !cfg.eyebrow) return PLAIN_LOOK;
+    return {on: true, eyebrow: cfg.eyebrow, big: cfg.headline, empty: cfg.empty || PLAIN_LOOK.empty};
+  }
+
   var api = {LEADS: LEADS, matches: matches, brandOrder: brandOrder, pages: pages, money: money, save: save,
              qrSvg: qrSvg, parseNow: parseNow, giveawayState: giveawayState, countdown: countdown,
-             feedFresh: feedFresh, inWindow: inWindow, usedOffer: usedOffer};
+             feedFresh: feedFresh, inWindow: inWindow, usedOffer: usedOffer, cyberOffers: cyberOffers,
+             cyberLook: cyberLook, PLAIN_LOOK: PLAIN_LOOK};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BF = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -1537,6 +1596,7 @@ function renderC(){
 
      ?mode=sale&screen=1..4   Showroom 1-4: brand-by-brand rotation of on-sale items, per-item QR  (sale.json)
          &brands=Sony,Canon   brand order / subset (anything that matches nothing is ignored)
+         &now=2026-11-30T12:00:00-06:00   fakes the clock: the Cyber Monday look runs only inside bf_cyber.json's dates
          &secs=10 &per=3      seconds per page, cards per page (tests; config.json sale.secs is the live knob)
      ?mode=instore            Register 2: in-store only, Impulse merch, shelf count  (bf2.json)
           both: &feed=./           read the feeds from this relative folder (tests) instead of the data branch
@@ -1705,7 +1765,36 @@ function gotSale(doc){
   bfDrawPage();
   if (!bfStarted){ bfStarted = true; bfLoop(); }
 }
+/* The Showroom boards' Cyber Monday look (Desk t11753). BF_CYBER is tools/signage/bf_cyber.json embedded at build time: the words the
+   live Cyber Monday page says and the dates they run. The look exists only inside those dates (BF.cyberLook): before them, and from
+   Dec 1 00:00 store time, the board is the plain one ("Showroom picks / Deals on today", no offers panel, no event named), so a stick
+   left on this address after the sale never says an offer that is over. &now=... fakes the clock here too. Text goes in by
+   textContent only. */
+var BF_CYBER = {"tz": "America/Chicago", "start": "2026-11-30T00:00:00-06:00", "end": "2026-12-01T00:00:00-06:00", "eyebrow": "Monday, Nov 30 \u00b7 Store offers end 11:59 PM tonight", "headline": "Cyber Monday", "empty": "Ask any of us about today\u2019s Cyber Monday deals", "offers": [{"lead": "Extra 10% off", "what": "All used gear"}, {"lead": "Free with a camera", "what": "NiSi cleaning kit"}, {"lead": "Extra 5% off", "what": "Select accessories"}]};
+var bfCyberKey = '';
+function bfCyberLook(){
+  var look = BF.cyberLook(BF_CYBER, bfNow()), box = bfEl('sale'), was = box.classList.contains('cm');
+  bfText(bfEl('sEye'), look.eyebrow);
+  bfText(bfEl('sBig'), look.big);
+  bfText(bfEl('sEmpty'), look.empty);
+  var offers = look.on ? BF.cyberOffers(BF_CYBER) : [], key = JSON.stringify(offers);
+  if (key !== bfCyberKey){
+    bfCyberKey = key;
+    var row = bfEl('cmOffers'); row.innerHTML = '';
+    offers.forEach(function(o){
+      var d = document.createElement('div'); d.className = 'cm-o';
+      var l = document.createElement('span'); l.className = 'cm-ol'; l.textContent = o.lead;
+      var w = document.createElement('span'); w.className = 'cm-ow'; w.textContent = o.what;
+      d.appendChild(l); d.appendChild(w); row.appendChild(d);
+    });
+  }
+  box.classList.toggle('cm', look.on);
+  if (look.on !== was){ bfMarkChip(); bfRefit(); }          /* the header grew or shrank: the chip rail and the price sizes re-measure */
+}
 if (MODE === 'sale'){
+  bfCyberLook();
+  setInterval(bfCyberLook, 60000);                           /* the dates can open or close while the screen runs */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bfCyberLook);
   bfGet('sale.json', gotSale);
   setInterval(function(){ bfGet('sale.json', gotSale); }, 300000);
   setTimeout(function(){ if (!bfStarted) bfSaleEmpty(true); }, 15000);     /* nothing arrived: show the ask-us line, keep polling */
