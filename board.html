@@ -1305,17 +1305,28 @@ function renderW(){
 var UAPI = 'https://api.github.com/repos/impulse-cameras/impulse-tv/contents/used.json?ref=data';
 var URAW = 'https://raw.githubusercontent.com/impulse-cameras/impulse-tv/data/used.json';
 var used = null, uIdx = 0, uTimer = null;
+/* The feed carries `updated`. When the last copy we could read is older than this many hours (the refresher
+   stopped, or this TV has not reached the feed) the list may show gear that has sold, so the board stops
+   showing it and says to ask us. Same 6-hour rule as the sale boards (BF.feedFresh); config.json
+   used.maxAgeHours changes it. */
+var usedDoc = null, usedOld = false;
+var USED_NONE = document.getElementById('uEmpty').innerHTML;      /* the line for a list that really is empty */
+var USED_OLD = 'Ask any of us about today’s used gear';
+function usedMaxAge(){ return (config && config.used && +config.used.maxAgeHours) || 6; }
 function pollUsed(){
   fetch(UAPI, {headers:{'Accept':'application/vnd.github.raw'}})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(gotUsed)
     .catch(function(){
       fetch(URAW + '?cb=' + Date.now()).then(function(r){return r.json()})
-        .then(gotUsed).catch(function(){});
+        .then(gotUsed).catch(function(){ if (usedDoc) gotUsed(usedDoc); });   /* no answer: the copy we hold keeps ageing */
     });
 }
 function gotUsed(d){
-  used = (d && d.items) || [];
+  var had = used && used.length;
+  usedDoc = d;
+  usedOld = !BF.feedFresh(d, Date.now(), usedMaxAge());
+  used = usedOld ? [] : ((d && d.items) || []);
   document.getElementById('boot').style.display = 'none';
   document.getElementById('uCount').textContent = fmt(used.length);
   if (uIdx >= used.length) uIdx = 0;
@@ -1323,7 +1334,7 @@ function gotUsed(d){
     showUsed();
     var secs = (config && config.used && +config.used.secs) || 8;
     uTimer = setInterval(nextUsed, Math.max(4, secs) * 1000);
-  }
+  } else if (!had || used.length < 2) showUsed();   /* nextUsed() only turns a list of two or more: draw the empty, old or one-piece board now */
 }
 if (MODE === 'used'){ pollUsed(); setInterval(pollUsed, 300000); }
 function money(n){
@@ -1335,6 +1346,8 @@ function showUsed(){
   var empty = document.getElementById('uEmpty');
   /* t6253: with nothing in stock the stage takes the whole frame instead of leaving a half-dead right column */
   document.getElementById('used').classList.toggle('is-empty', !(used && used.length));
+  empty.innerHTML = usedOld ? USED_OLD : USED_NONE;     /* an old feed is not "nothing in stock" */
+  document.querySelector('#used .u-count').style.display = usedOld ? 'none' : '';   /* nor is its count worth showing */
   if (!used || !used.length){ empty.style.display = 'flex'; if (USED_BF) bfUsedShow(null); return; }
   empty.style.display = 'none';
   var it = used[uIdx];

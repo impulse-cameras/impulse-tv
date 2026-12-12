@@ -128,6 +128,13 @@ changed page reaches every screen within about 10 minutes of the deploy and nobo
 (run it last). Edit the builder, not these files. Runbook:
 `impulse-hq/knowledge/playbooks/signage-fire-tv-launcher.md`.
 
+## Used gear (Ember)
+
+`board.html?mode=used` reads `used.json` (data branch, rewritten every 15 minutes by
+`impulse-hq/tools/signage/used_gear_refresh.py`). When the newest copy it could read is more than 6 hours old
+(its `updated` stamp), the board stops showing the list and the count and shows "Ask any of us about today's
+used gear" until a fresh feed arrives. `config.json` `used.maxAgeHours` changes the 6.
+
 ## Tests
 
 There is no test runner here; `test/` holds plain node scripts (no dependencies) that run the real inline
@@ -135,5 +142,6 @@ script of each built page against a fake browser with its own clock and network:
 
     node test/test_screen_offline.js
     node test/test_page_reload_offline.js
+    node test/test_used_stale.js
 
 Each takes an optional folder of built pages, to check a fresh build before it is pushed.
