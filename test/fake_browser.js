@@ -34,6 +34,18 @@ function unesc(s) {
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
+/* ---------- errors a page throws ---------- */
+/* A browser logs an error thrown in a timer and carries on with the rest of the page. So does this, so a
+   test can look at what the TV shows afterwards: each different error is printed once, and done() counts
+   them as a failure. */
+const thrown = [];
+function threw(e) {
+  const msg = String((e && e.stack) || e).split('\n').slice(0, 2).join(' ').replace(/\s+/g, ' ');
+  if (thrown.indexOf(msg) < 0) console.log('  threw ' + msg);
+  thrown.push(msg);
+  process.exitCode = 1;                                    /* also when the run never reaches done() */
+}
+
 /* ---------- one clock for timers and Date ---------- */
 function Clock(start) { this.now = start; this.timers = []; this.n = 0; }
 Clock.prototype.set = function (fn, ms, every) {
@@ -51,7 +63,7 @@ Clock.prototype.advance = async function (ms) {
     if (!next) break;
     this.now = Math.max(this.now, next.at);
     if (next.every) next.at += next.every; else this.clear(next.id);
-    next.fn();
+    try { next.fn(); } catch (e) { threw(e); }
     await settle();
   }
   this.now = end;
@@ -304,6 +316,7 @@ function check(label, ok, evidence) {
 }
 function group(name) { console.log(name); }
 function done() {
+  if (thrown.length) check('no page threw an error', false, thrown.length + ' thrown');
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exitCode = fail ? 1 : 0;
 }

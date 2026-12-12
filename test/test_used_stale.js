@@ -125,6 +125,27 @@ function saysNone(v) { return v.empty && v.box === 'flex' && v.words === NONE &&
   await p.advance(5 * MIN);
   check('one piece comes in: it is shown', showsGear(view(p)) && view(p).name === 'Used Camera 7' && view(p).count === '1', view(p));
 
+  group('The feed turns too old in the 450 ms while one piece fades out for the next');
+  /* Every turn fades the piece out and picks the next one 450 ms later. A read that emptied the list in
+     between left the board unable to draw again: after a fresh feed it sat on the piece from before. */
+  feed = {items: [row(1), row(2), row(3)], stamp: T0 + 300 - 6 * 3600};   /* last written 5 h 55 min ago: exactly 6 h old at the 5-minute read */
+  p = open(feed, '?mode=used', {goal: null, used: {secs: 7.495}});       /* the 40th turn starts at 299.8 s, 200 ms before that read */
+  await p.advance(1);                                   /* the first read lands here, so the turns start at 1 ms + n x 7.495 s */
+  await p.advance(299900 - 1);                          /* 299.9 s */
+  check('a piece is fading out when the 5-minute read is due',
+        showsGear(view(p)) && p.el('uStage').classList.contains('out'), p.el('uStage').className);
+  await p.advance(2 * SEC);
+  check('the feed is too old now: the board says to ask us', saysOld(view(p)), view(p));
+  check('and that line is not left faded out', !p.el('uStage').classList.contains('out'), p.el('uStage').className);
+  feed.stamp = p.nowSecs();                             /* the refresher is back, with other pieces */
+  feed.items = [row(4), row(5), row(6)];
+  await p.advance(5 * MIN);
+  const back = view(p);
+  check('a fresh feed brings the board back with the new pieces',
+        showsGear(back) && /^Used Camera [456]$/.test(back.name) && back.count === '3', back);
+  await p.advance(20 * SEC);
+  check('and it goes on turning', showsGear(view(p)) && /^Used Camera [456]$/.test(view(p).name) && view(p).name !== back.name, view(p));
+
   group('The Black Friday address (?mode=used&bf=1) follows the same rule');
   p = open({items: [row(1), row(2)], age: 7 * HOUR}, '?mode=used&bf=1');
   await p.advance(5 * SEC);

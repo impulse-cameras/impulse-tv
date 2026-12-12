@@ -1338,7 +1338,7 @@ function gotUsed(d){
   used = usedOld ? [] : ((d && d.items) || []);
   document.getElementById('boot').style.display = 'none';
   document.getElementById('uCount').textContent = fmt(used.length);
-  if (uIdx >= used.length) uIdx = 0;
+  if (!(uIdx < used.length)) uIdx = 0;   /* also when it is not a number: every read puts the place in the list right */
   if (!uTimer){
     showUsed();
     var secs = (config && config.used && +config.used.secs) || 8;
@@ -1382,7 +1382,7 @@ function nextUsed(){
   var stage = document.getElementById('uStage');
   stage.classList.add('out');
   setTimeout(function(){
-    uIdx = (uIdx + 1) % used.length;
+    if (used.length) uIdx = (uIdx + 1) % used.length;   /* a read can empty the list during the fade, and n % 0 is NaN */
     showUsed();
     setTimeout(function(){ stage.classList.remove('out'); }, 1500);   /* fallback if a picture is slow */
   }, 450);
