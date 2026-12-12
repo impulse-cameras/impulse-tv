@@ -29,7 +29,9 @@ const START = Date.UTC(2026, 11, 11, 18, 0, 0);          /* 2026-12-11 12:00 in 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function unesc(s) {
   return String(s).replace(/&mdash;/g, '—').replace(/&hellip;/g, '…').replace(/&middot;/g, '·')
-    .replace(/&rsquo;/g, '’').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    .replace(/&rsquo;/g, '’').replace(/&(nbsp|ensp);/g, ' ')
+    .replace(/&#(\d+);/g, function (m, n) { return String.fromCodePoint(+n); })
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
 /* ---------- one clock for timers and Date ---------- */

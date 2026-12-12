@@ -1182,9 +1182,18 @@ var WNAPI = 'https://api.github.com/repos/impulse-cameras/impulse-tv/contents/wh
 var WNRAW = 'https://raw.githubusercontent.com/impulse-cameras/impulse-tv/data/whatnot.json';
 var wnFeed = null;
 function wnFeedOk(){ return !!wnFeed && (Date.now()/1000 - (+wnFeed.updated || 0)) < 900; }
+/* Quick auctions are listed on Whatnot under a stand-in title ("$1 START - ITEM ON SCREEN #159": the item is
+   held up to the camera, never typed) and the feed copies listing titles as they are. A row like that names
+   nothing, so it is left out; with none left the board uses its past-sales list, as it does with no feed. */
+function wnNamed(t){
+  return /[a-z0-9]/i.test(String(t || '').replace(/\$\s*\d+(\.\d+)?\s*starts?\b/ig, ' ')
+    .replace(/\bitems?\s+on\s+screen\b/ig, ' ').replace(/#\s*\d+/g, ' '));
+}
 function wnPool(){
-  if (wnFeedOk() && wnFeed.sold && wnFeed.sold.length)
-    return wnFeed.sold.map(function(s){ return {item: s.title, price: '$' + s.price}; });
+  if (wnFeedOk() && wnFeed.sold && wnFeed.sold.length){
+    var named = wnFeed.sold.filter(function(s){ return wnNamed(s.title); });
+    if (named.length) return named.map(function(s){ return {item: s.title, price: '$' + s.price}; });
+  }
   return wnRecent;
 }
 function gotWn(d){ wnFeed = d; renderW(); renderSold(wnLastSold || {}); }

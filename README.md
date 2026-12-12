@@ -143,5 +143,6 @@ script of each built page against a fake browser with its own clock and network:
     node test/test_screen_offline.js
     node test/test_page_reload_offline.js
     node test/test_used_stale.js
+    node test/test_whatnot_ticker.js
 
 Each takes an optional folder of built pages, to check a fresh build before it is pushed.
