@@ -329,6 +329,21 @@ var SHOP_QR = {"impulse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0
 
   var player, dead = 0, skips = 0, curId = null;
 
+  // Reload only when the network answers. A reload while it is down leaves the
+  // browser's "no internet" page on the TV and nothing brings this page back.
+  // So ask for release.json first; no answer: stay as we are and ask again.
+  var reloading = false;
+  function safeReload() {
+    if (reloading) return;
+    reloading = true;
+    (function ask() {
+      fetch('release.json?cb=' + Date.now())
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { if (!d || !d.r) throw 0; location.reload(); })
+        .catch(function () { setTimeout(ask, 30000); });
+    })();
+  }
+
   // Uploads feeds mix vertical Shorts in with real videos; Shorts pillarbox
   // badly on a 16:9 TV. Skip anything <= minSecs, but give up after a dozen
   // tries so an all-Shorts channel still shows something.
@@ -388,12 +403,12 @@ var SHOP_QR = {"impulse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0
         },
         onError: function (e) {
           dead++;
-          if (dead > 25) { location.reload(); return; }
-          try { e.target.nextVideo(); } catch(_) { location.reload(); }
+          if (dead > 25) { safeReload(); return; }
+          try { e.target.nextVideo(); } catch(_) { safeReload(); }
         },
         onStateChange: function (e) {
           if (e.data === YT.PlayerState.ENDED) {
-            try { e.target.playVideoAt(0); } catch(_) { location.reload(); }
+            try { e.target.playVideoAt(0); } catch(_) { safeReload(); }
           }
           if (e.data === YT.PlayerState.PLAYING) {
             dead = 0;
@@ -411,11 +426,11 @@ var SHOP_QR = {"impulse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0
   };
 
   setTimeout(function () {
-    try { if (!player || player.getPlayerState() !== YT.PlayerState.PLAYING) location.reload(); }
-    catch(_) { location.reload(); }
+    try { if (!player || player.getPlayerState() !== YT.PlayerState.PLAYING) safeReload(); }
+    catch(_) { safeReload(); }
   }, 60000);
 
-  if (reloadMins > 0) setTimeout(function(){ location.reload(); }, reloadMins*60000);
+  if (reloadMins > 0) setTimeout(safeReload, reloadMins*60000);
 
   var s = document.createElement('script');
   s.src = 'https://www.youtube.com/iframe_api';

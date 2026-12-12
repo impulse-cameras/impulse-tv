@@ -853,7 +853,16 @@ function fastPoll(){
     .catch(function(){});
 }
 if (!BF_ONLY && RELAY.indexOf('http') === 0){ fastPoll(); setInterval(fastPoll, 4000); }
-setTimeout(function(){ location.reload(); }, 6*3600*1000); /* hygiene reload */
+/* Reload only when the network answers: a reload while it is down leaves the browser's
+   "no internet" page on the TV and nothing brings the board back. So ask for release.json
+   first; no answer: keep what is on screen and ask again. */
+function safeReload(){
+  fetch('release.json?cb=' + Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){ if (!d || !d.r) throw 0; location.reload(); })
+    .catch(function(){ setTimeout(safeReload, 30000); });
+}
+setTimeout(safeReload, 6*3600*1000); /* hygiene reload */
 
 function fmt(n){ return n.toLocaleString('en-US'); }
 
