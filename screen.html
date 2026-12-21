@@ -332,7 +332,8 @@ var CFG = {
     if (panel && !urlScene && now() >= Date.UTC(2026, 11, 20, 6) && now() < holidayEnd) {
       var originalScenes = scenes;
       scenes = [{id:'christmas26', src:'christmas26.html?panel=' + panel[1], secs:0}];
-      later(function () {
+      // Independent of the scene timers cleared by go() and show().
+      setTimeout(function () {
         scenes = originalScenes;
         curKey = null;
         evaluate();
