@@ -31,9 +31,10 @@ function tile(i,x,y,s){
  if(im.naturalWidth)g.drawImage(im,-im.naturalWidth*r/2,-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r);
  g.restore()
 }
-function santa(x,y,t,lean,i,wave,cam){
+function santa(x,y,t,lean,i,wave,cam,flight,dir){
  var ink='#091c2b',coat='#ed3042',trim='#fff9ec',skin='#ffb880',shock=t>1.6&&t<3.2,sly=t>3.2&&t<6.7,grab=ease((t-4.6)/1.3),look=sly?Math.sin(t*8)*9:t<3.2?-7:0;
  g.save();g.translate(x,y);g.rotate(lean);g.scale(1.12,1.12);
+ if(flight){g.scale(dir,1);g.rotate(.09*Math.sin(t*14))}
  oval(72,38,85,94,'#a91839');line(53,-15,117,-53,25,'#be2342');line(73,-17,98,-28,9,gold);
  if(t>6&&t<10) {g.save();g.translate(121,31);g.rotate(.21);tile(i,0,0,.35);g.restore()}
  for(var j=-1;j<=1;j+=2){line(j*40,89,j*56,133+j*Math.sin(t*7)*9,37,coat);line(j*56,134+j*Math.sin(t*7)*9,j*76,134+j*Math.sin(t*7)*9,35,ink)}
@@ -52,6 +53,19 @@ function santa(x,y,t,lean,i,wave,cam){
  if(shock)oval(0,4,15,20,ink);else{g.beginPath();g.arc(0,-6,18,.12,3);g.strokeStyle=ink;g.lineWidth=6;g.stroke()}
  g.fillStyle=coat;g.beginPath();g.moveTo(-84,-115);g.quadraticCurveTo(-26,-242,112,-137);g.lineTo(63,-148);g.lineTo(85,-115);g.fill();line(-83,-118,82,-118,31,trim);dot(111,-136,23,trim);
  if(shock)label('!',-128,-100,86,gold);
+ // A toy sleigh with a curled brass prow, bell, peppermint wheels and rocket exhaust.
+ if(flight){
+  oval(-27,-72,26,31,'white');oval(31,-74,27,34,'white');
+  dot(-13,-66,10,ink);dot(44,-86,11,ink);
+  oval(0,5,21,15,ink);line(-5,11,-25,24+8*Math.sin(t*17),17,'#ff7586');
+  for(var f=0;f<4;f++)line(-163,90+f*13,-220-58*Math.sin(t*19+f),88+f*16,9,f%2?gold:mint)
+ }
+ for(var z=-1;z<=1;z+=2)line(z*87,115,z*108,166,13,gold);
+ line(-175,164,144,164,12,gold);
+ g.beginPath();g.arc(144,125,39,pi/2,-.45,true);g.strokeStyle=gold;g.lineWidth=12;g.stroke();
+ g.beginPath();g.moveTo(-166,53);g.quadraticCurveTo(-50,118,157,60);g.quadraticCurveTo(163,139,89,139);g.lineTo(-110,139);g.quadraticCurveTo(-148,132,-166,53);g.fillStyle='#b40f39';g.fill();
+ g.beginPath();g.moveTo(-166,53);g.quadraticCurveTo(-50,118,157,60);g.quadraticCurveTo(181,53,184,24);g.strokeStyle=gold;g.lineWidth=10;g.stroke();
+ dot(184,24,16,gold);dot(188,19,5,white);label('★   ★   ★',0,124,27,white);
  if(cam){box(-67,-88,134,86,ink);box(-36,-100,60,20,ink);dot(0,-45,39,mint);dot(0,-45,29,ink);dot(-9,-52,8,white);dot(-67,-35,22,trim);dot(67,-35,22,trim);if(t>8.5&&t<8.85){g.globalAlpha=1-(t-8.5)/.35;line(-89,-116,89,26,7,white);line(-89,26,89,-116,7,white);dot(0,-45,50,white)}}
  g.restore()
 }
@@ -72,10 +86,10 @@ function visit(now){
  if(t<6){tile(i,576+steal*484,359-125*Math.sin(steal*pi),1-steal*.66)}
  else label('✦',589,393,91,gold);
  g.restore()}
- var pos=x+(next-p)*1280*u,y=364+8*Math.sin(now/220)-80*Math.sin(u*pi)-(t>1.6&&t<2.4?58*Math.sin((t-1.6)*pi/.8):0);
- if(pos<off-280||pos>off+W+280)return;
+ var pos=x+(next-p)*1280*u,y=350+8*Math.sin(now/220)-110*Math.sin(u*pi*3)-(t>1.6&&t<2.4?58*Math.sin((t-1.6)*pi/.8):0);
+ if(pos<off-390||pos>off+W+390)return;
  if(u>0){for(var j=1;j<=8;j++)dot(pos-j*38*(next>p?1:-1),y+Math.sin(t*9+j)*30,12-j,mint)}
- santa(pos,y,t,(next-p)*.13*Math.sin(u*pi),i,t>6.5&&t<8.1,t>8.1&&t<9.25&&k%3===0)
+ santa(pos,y,t,-(next>p?1:-1)*.32*Math.cos(u*pi*3)*Math.sin(pi*u),i,t>6.5&&t<8.1,t>8.1&&t<9.25&&k%3===0,u>0,next>p?1:-1)
 }
 
 var last=0;
