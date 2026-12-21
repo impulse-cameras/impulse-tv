@@ -326,6 +326,18 @@ var CFG = {
     var fails = 0, bad = 0, begun = false;
     var liveNow = false, missed = 0, cfgScene = '';
     var urlScene = q.scene || '';
+    // Oak Creek, December 2026. Leave explicit scene previews and other screens alone.
+    var panel = /^showroom-([1-4])$/.exec(slug);
+    var holidayEnd = Date.UTC(2027, 0, 1, 5, 59);
+    if (panel && !urlScene && now() >= Date.UTC(2026, 11, 20, 6) && now() < holidayEnd) {
+      var originalScenes = scenes;
+      scenes = [{id:'christmas26', src:'christmas26.html?panel=' + panel[1], secs:0}];
+      later(function () {
+        scenes = originalScenes;
+        curKey = null;
+        evaluate();
+      }, holidayEnd - now());
+    }
 
     function now() { return new Date().getTime(); }
     function log() {
