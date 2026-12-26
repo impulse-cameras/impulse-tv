@@ -60,7 +60,6 @@ NY.start = function () {
     try { mod[fn](a, b, c2); } catch (e) { NY.err = String(e && e.stack || e); if (window.console) console.error('layer', fn, NY.err); mod[fn] = null; }
     g.restore();
   }
-  for (i = 0; i < mods.length; i++) safe(mods[i], 'init', NY);
   function build() {
     back = NY.sprite(w, NY.H, function (b) {
       for (var j = 0; j < mods.length; j++) if (mods[j].still) {
@@ -83,7 +82,10 @@ NY.start = function () {
     NY.frames = (NY.frames || 0) + 1;
   }
   NY.redraw = function () { if (frozen) frame(); };   /* shot.js: draw again once photos are in */
-  function go() { frame(); window.NYready = true; }
+  function go() {                              /* sprites hold lettering, so build them only once the fonts are in */
+    for (i = 0; i < mods.length; i++) safe(mods[i], 'init', NY);
+    frame(); window.NYready = true;
+  }
   if (document.fonts && document.fonts.load) {
     Promise.all([document.fonts.load('700 40px A'), document.fonts.load('800 40px U')]).then(function () { NY.fontsReady = true; go(); }, go);
   } else go();
@@ -588,6 +590,9 @@ NY.start = function () {
         });
     }
 
+    /* Ember's window shows only part of the stage: the number must fit between the screen edge and the ticker */
+    function digitsW() { return NY.panel === 7 ? 204 : 300; }
+
     function makeDigits(lit) {
         var w = 344;
         var h = 112;
@@ -598,7 +603,7 @@ NY.start = function () {
             g.lineJoin = 'round';
             g.lineWidth = 3.7;
             g.strokeStyle = '#ffffff';
-            g.strokeText('2027', w / 2, 59, 300);
+            g.strokeText('2027', w / 2, 59, digitsW());
         });
         var bulbs = NY.sprite(w, h, function (g) {
             var x, y, row = 0;
@@ -626,11 +631,11 @@ NY.start = function () {
 
             g.lineWidth = 7;
             g.strokeStyle = '#030b1b';
-            g.strokeText('2027', w / 2, 62, 300);
+            g.strokeText('2027', w / 2, 62, digitsW());
 
             g.lineWidth = 4.7;
             g.strokeStyle = lit ? '#cf8138' : '#344657';
-            g.strokeText('2027', w / 2, 59, 300);
+            g.strokeText('2027', w / 2, 59, digitsW());
 
             a = g.createLinearGradient(0, 20, 0, 94);
             if (lit) {
@@ -645,7 +650,7 @@ NY.start = function () {
                 a.addColorStop(1, '#1e3044');
             }
             g.fillStyle = a;
-            g.fillText('2027', w / 2, 59, 300);
+            g.fillText('2027', w / 2, 59, digitsW());
 
             if (lit) {
                 g.save();
@@ -653,7 +658,7 @@ NY.start = function () {
                 g.shadowBlur = 8;
                 g.strokeStyle = 'rgba(255,221,147,0.75)';
                 g.lineWidth = 2;
-                g.strokeText('2027', w / 2, 59, 300);
+                g.strokeText('2027', w / 2, 59, digitsW());
                 g.restore();
             }
 
@@ -672,11 +677,11 @@ NY.start = function () {
             g.shadowColor = '#ffac4c';
             g.shadowBlur = 22;
             g.fillStyle = '#ffbf66';
-            g.fillText('2027', 198, 83, 300);
+            g.fillText('2027', 198, 83, digitsW());
             g.shadowBlur = 9;
             g.strokeStyle = '#ffdf9c';
             g.lineWidth = 3;
-            g.strokeText('2027', 198, 83, 300);
+            g.strokeText('2027', 198, 83, digitsW());
         });
     }
 
