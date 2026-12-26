@@ -3645,6 +3645,21 @@ NY.start = function () {
     g.drawImage(set[q.c][q.rim], Math.round(q.x - AX * R.s), Math.round(q.y - AY * R.s + dy));
   }
 
+  /* The two back rows, painted once per window and drawn every frame over the traffic: the crowd stands in front of the road. */
+  var TOP = 520, strip = null;
+  function backRows(x0, x1) {
+    return {x0: x0, img: NY.sprite(x1 - x0, NY.H - TOP, function (g) {
+      var row, i, q, v;
+      g.translate(-x0, -TOP);
+      for (row = 0; row < 2; row++) {
+        for (i = 0; i < lists[row].length; i++) { q = lists[row][i]; if (q.x > x0 - 140 && q.x < x1 + 140) put(g, sprites[row], row, q, 0); }
+      }
+      v = g.createLinearGradient(0, 668, 0, 720);
+      v.addColorStop(0, 'rgba(5,11,30,0)'); v.addColorStop(1, 'rgba(5,11,30,.45)');
+      g.fillStyle = v; g.fillRect(x0, 668, x1 - x0, 52);
+    })};
+  }
+
   NY.mods.crowd = {
     init: function () {
       var row, i, m;
@@ -3660,17 +3675,10 @@ NY.start = function () {
         g.fillStyle = '#fff'; g.beginPath(); g.moveTo(24, 2); g.lineTo(26, 22); g.lineTo(46, 24); g.lineTo(26, 26); g.lineTo(24, 46); g.lineTo(22, 26); g.lineTo(2, 24); g.lineTo(22, 22); g.fill();
       });
     },
-    still: function (g, x0, x1) {
-      var row, i, q, v;
-      for (row = 0; row < 2; row++) {
-        for (i = 0; i < lists[row].length; i++) { q = lists[row][i]; if (q.x > x0 - 140 && q.x < x1 + 140) put(g, sprites[row], row, q, 0); }
-      }
-      v = g.createLinearGradient(0, 668, 0, 720);
-      v.addColorStop(0, 'rgba(5,11,30,0)'); v.addColorStop(1, 'rgba(5,11,30,.45)');
-      g.fillStyle = v; g.fillRect(x0, 668, x1 - x0, 52);
-    },
     live: function (g, s) {
       var list = lists[2], i, q, dy, party = s.mode === 'party', ease = 1, f, hop, c, n, x, y, a, sz;
+      if (!strip || strip.x0 !== s.x0) strip = backRows(s.x0, s.x1);
+      g.drawImage(strip.img, s.x0, TOP);
       if (party && (s.practice || s.left < -300)) ease = NY.clamp((19 - s.k) / 3);
       f = s.k - Math.floor(s.k);
       hop = s.n > 0 ? -Math.sin(Math.min(1, f * 2) * Math.PI) * 9 : 0;
@@ -4362,7 +4370,7 @@ NY.start = function () {
       });
       for (i = 0; i < 16; i++) WHEEL.push(wheelFrame(i));
       var cars = [carA, carB, carC];
-      for (dir = 1; dir >= -1; dir -= 2) {
+      for (dir = -1; dir <= 1; dir += 2) {   /* far lane first, so the near lane passes in front of it */
         for (i = 0; i < 6; i++) {
           if (dir > 0) kind = ['taxi', 'taxi', 'car', 'taxi', 'car', 'taxi'][i];
           else kind = ['taxi', 'car', 'taxi', 'bus', 'taxi', 'car'][i];
@@ -4372,7 +4380,7 @@ NY.start = function () {
           v = {
             kind: kind, dir: dir, base: i * (L / 6) + (dir > 0 ? 0 : L / 12),
             spR: spec, spL: mirror(spec), w: spec.width, h: spec.height,
-            yb: dir > 0 ? 646 : 624,
+            yb: dir > 0 ? 634 : 618,   /* high enough to show over the crowd, which stands in front */
             wR: kind === 'bus' ? 18 : 11,
             wOff: kind === 'bus' ? [-95, 95] : [-39, 39]
           };
@@ -4437,6 +4445,7 @@ NY.start = function () {
         v = VEH[i];
         raw = pm(v.base + v.dir * VSPD * T, L);
         px = raw - 480;
+        if (s.panel === 7 && v.kind === 'bus') { vis[i] = null; continue; }   /* it would cover Ember's countdown strip */
         vis[i] = (px + v.w / 2 >= x0 - 260 && px - v.w / 2 <= x1 + 260) ? px : null;
         if (vis[i] === null) continue;
         g.drawImage(v.dir > 0 ? v.spR : v.spL, px - v.w / 2, v.yb - v.h);
