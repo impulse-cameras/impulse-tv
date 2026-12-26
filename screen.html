@@ -330,9 +330,9 @@ var CFG = {
     var register = /^register-([12])$/.exec(slug);
     var panel = register || /^showroom-([1-4])$/.exec(slug);
     var holidayEnd = Date.UTC(2027, 0, 3, 6);
-    if (panel && !urlScene && now() >= Date.UTC(2026, 11, 20, 6) && now() < holidayEnd) {
+    if ((panel || slug === 'ember') && !urlScene && now() >= Date.UTC(2026, 11, 20, 6) && now() < holidayEnd) {
       var originalScenes = scenes;
-      scenes = [{id:'newyear27', src:'NewYear.html?panel=' + (Number(panel[1]) + (register ? 4 : 0)), secs:0}];
+      scenes = [{id:'newyear27', src:'NewYear.html?panel=' + (panel ? Number(panel[1]) + (register ? 4 : 0) : 7), secs:0}];
       // Independent of the scene timers cleared by go() and show().
       setTimeout(function () {
         scenes = originalScenes;
