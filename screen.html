@@ -326,13 +326,13 @@ var CFG = {
     var fails = 0, bad = 0, begun = false;
     var liveNow = false, missed = 0, cfgScene = '';
     var urlScene = q.scene || '';
-    // Oak Creek, December 2026. Leave explicit scene previews and other screens alone.
+    // New Year 2027 panorama, through Sat Jan 2 (Central). Leave explicit scene previews and other screens alone.
     var register = /^register-([12])$/.exec(slug);
     var panel = register || /^showroom-([1-4])$/.exec(slug);
-    var holidayEnd = Date.UTC(2027, 0, 1, 5, 59);
+    var holidayEnd = Date.UTC(2027, 0, 3, 6);
     if (panel && !urlScene && now() >= Date.UTC(2026, 11, 20, 6) && now() < holidayEnd) {
       var originalScenes = scenes;
-      scenes = [{id:'christmas26', src:'Felt.html?wall=6&panel=' + (Number(panel[1]) + (register ? 4 : 0)), secs:0}];
+      scenes = [{id:'newyear27', src:'NewYear.html?panel=' + (Number(panel[1]) + (register ? 4 : 0)), secs:0}];
       // Independent of the scene timers cleared by go() and show().
       setTimeout(function () {
         scenes = originalScenes;
