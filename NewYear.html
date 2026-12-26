@@ -15,10 +15,10 @@ var NY = {
   rnd: function (i) { var v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); },
   sprite: function (w, h, fn) { var c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return c; }
 };
-/* The whole show's timing. Every quarter hour: a 60 s practice drop, then a 20 s party. The real one ends the week. */
+/* The whole show's timing. One drop only: the real one, in the last 60 s before midnight in New York. No practice drops. */
 NY.state = function (now) {
   var Q = 900000, left = (NY.MID - now) / 1000, week = 0.9 * NY.clamp((now - NY.START) / (NY.MID - NY.START));
-  var into = now % Q / 1000, to = 900 - into, s = {now: now, t: now % 86400000 / 1000, left: left, mode: 'week', k: 0, n: 0, drop: week, practice: left > 60};
+  var into = now % Q / 1000, s = {now: now, t: now % 86400000 / 1000, left: left, mode: 'week', k: 0, n: 0, drop: week, practice: left > 60};
   if (left <= 0) {
     s.practice = false; s.drop = 1;
     if (left > -300) { s.mode = 'party'; s.k = -left; }
@@ -26,11 +26,9 @@ NY.state = function (now) {
     else { s.mode = 'after'; s.k = -left; }
     return s;
   }
-  if (to <= 60) {
-    s.mode = 'count'; s.k = 60 - to; s.n = to <= 10 ? Math.ceil(to) : 0;
+  if (left <= 60) {
+    s.mode = 'count'; s.k = 60 - left; s.n = left <= 10 ? Math.ceil(left) : 0;
     s.drop = s.k < 4 ? week * (1 - NY.ease(s.k / 4)) : (s.k - 4) / 56;
-  } else if (into < 20 && now - NY.START > 20000) {
-    s.mode = 'party'; s.k = into; s.drop = into < 14 ? 1 : 1 + (week - 1) * NY.ease((into - 14) / 6);
   }
   return s;
 };
